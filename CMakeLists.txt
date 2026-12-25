@@ -22,7 +22,9 @@ include(CTest)
 if(BUILD_TESTING)
     add_executable(os_sim_tests tests/tests.cpp)
     target_link_libraries(os_sim_tests PRIVATE os_simulator_core)
-    add_test(NAME simulator.unit COMMAND os_sim_tests)
+    add_test(NAME simulator.unit COMMAND os_sim_tests
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    )
 
     if(UNIX)
         add_test(NAME simulator.cli

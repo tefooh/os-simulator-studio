@@ -141,7 +141,7 @@ const getAppName = (id: string) => ({ finder: 'Finder', textedit: 'TextEdit', cr
  * @example
  * await wait(450);
  */
-const wait = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, ms)));
+const wait = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 /**
  * Finds a window's frame element in the document.
  *
@@ -156,16 +156,14 @@ const wait = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, ms
  */
 const frame = (id: string) => document.querySelector<HTMLElement>(`[data-window-id="${id}"]`);
 
-const waitUntilMinimized = (id: string) => vi.waitFor(async () => {
-  await wait(20);
-  expect(frame(id)?.hasAttribute('inert')).toBe(true);
-}, { timeout: 2_500 });
-
 let root: Root; /** React root the shell under test is rendered into. */
 let host: HTMLDivElement; /** Container element of the React root, attached to the document body. */
 const errors: unknown[][] = []; /** Arguments of every console.error / console.warn call since the last check. */
 
 beforeAll(async () => {
+  vi.useFakeTimers({
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'],
+  });
   vi.spyOn(console, 'error').mockImplementation((...a) => void errors.push(a));
   vi.spyOn(console, 'warn').mockImplementation((...a) => void errors.push(a));
   useSystem.setState({ power: 'desktop' });
@@ -187,6 +185,7 @@ beforeAll(async () => {
 
 afterAll(() => {
   act(() => root.unmount());
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -205,8 +204,8 @@ afterEach(() => {
    */
   const expected = (a: unknown[]) => a.some((x) => (x instanceof Error && x.message === 'boom') || String(x).includes('crashed'));
   const unexpected = errors.filter((a) => !expected(a));
-  expect(unexpected).toEqual([]);
   errors.length = 0;
+  expect(unexpected).toEqual([]);
 });
 
 describe('window layer', () => {
@@ -248,7 +247,7 @@ describe('window layer', () => {
   it('minimizes (stays mounted, hidden) and restores', async () => {
     const id = useWM.getState().windows[0].id;
     await act(async () => wm.minimize(id));
-    await waitUntilMinimized(id);
+    await wait(GENIE_MS + 150);
     const el = frame(id)!;
     expect(el).toBeTruthy();
     expect(el.hasAttribute('inert')).toBe(true);
@@ -543,7 +542,7 @@ describe('window behavior details', () => {
   });
 
   it('restores out of where its Dock tile is now', async () => {
-    await waitUntilMinimized(id);
+    expect(frame(id)?.hasAttribute('inert')).toBe(true);
     const tile = { x: 300, y: 820, width: 40, height: 40 };
     dockAnchors.set(`win:${id}`, tile as DOMRect);
     await act(async () => wm.restore(id));
