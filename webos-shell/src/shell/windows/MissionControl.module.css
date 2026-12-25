@@ -1,0 +1,171 @@
+.root {
+  position: fixed;
+  inset: 0;
+  outline: none;
+  animation: mcIn 0.3s var(--ease-out) both;
+}
+
+/* Holds the keyboard while open; no focus ring around the whole screen. */
+.root:focus,
+.root:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.closing {
+  pointer-events: none;
+  animation: mcOut 0.34s var(--ease-out) both;
+}
+
+@keyframes mcIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mcOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, black 12%, transparent);
+}
+
+:global(html[data-reduce-transparency='true']) .backdrop {
+  background: color-mix(in srgb, var(--window-bg-secondary) 35%, black);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ───────────────────────── Spaces bar ───────────────────────── */
+
+/* Frosted band across the top of the screen, like the Spaces bar on macOS. */
+.spaces {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: color-mix(in srgb, black 16%, transparent);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  box-shadow: inset 0 -0.5px 0 color-mix(in srgb, white 14%, transparent);
+  transition: height 0.32s var(--ease-out);
+  animation: spaceIn 0.36s var(--ease-out) both;
+}
+
+/* Collapsed: only the desktop names, the current one on a pill. Expanded: thumbnails above them. */
+.spaces:not(.expanded) .spaceThumb {
+  height: 0 !important;
+  opacity: 0;
+  margin-bottom: -5px;
+  box-shadow: none;
+}
+
+.spaces:not(.expanded) .spaceLabel {
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, white 24%, transparent);
+}
+
+:global(html[data-reduce-transparency='true']) .spaces {
+  background: color-mix(in srgb, var(--window-bg-secondary) 70%, black);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@keyframes spaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.space {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  cursor: default;
+}
+
+.spaceThumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 4px 12px color-mix(in srgb, black 28%, transparent);
+  transition:
+    height 0.32s var(--ease-out),
+    opacity 0.25s ease,
+    margin 0.32s var(--ease-out),
+    transform 0.3s var(--lg-spring);
+}
+
+.space:hover .spaceThumb {
+  transform: scale(1.04);
+}
+
+.space:active .spaceThumb {
+  transform: scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.spaceThumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--window-bg);
+  box-shadow: 0 0.5px 2px color-mix(in srgb, black 35%, transparent);
+}
+
+.spaceLabel {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px color-mix(in srgb, black 45%, transparent);
+}
+
+/* ───────────────────────── Hovered window name ───────────────────────── */
+
+/* App name centered over the hovered window (`lg lg-thick lg-capsule` draw the material). */
+.name {
+  position: fixed;
+  padding: 7px 18px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: nameIn 0.18s var(--ease-out) both;
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}

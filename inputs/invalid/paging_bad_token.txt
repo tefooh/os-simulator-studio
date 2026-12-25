@@ -1,0 +1,5 @@
+address_bits 16
+page_size 256
+level_bits 4 4
+frames 2
+refs 513x

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153251">
+  <title>OS Simulator Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2211%22 fill=%22%231966da%22/%3E%3Ctext x=%2224%22 y=%2233%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22%3E%26%238984;%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="menu-bar">
+    <div class="menu-left">
+      <span class="desktop-brand" aria-hidden="true">◈</span>
+      <strong>OS Studio</strong>
+      <details class="desktop-menu">
+        <summary>Simulator</summary>
+        <div class="menu-popover">
+          <button data-desktop-action="run">Run simulation</button>
+          <button data-desktop-action="reset">Reset scheduling demo</button>
+        </div>
+      </details>
+      <details class="desktop-menu">
+        <summary>Window</summary>
+        <div class="menu-popover">
+          <button data-desktop-action="focus">Bring simulator forward</button>
+          <button data-desktop-action="center">Center window</button>
+          <button data-desktop-action="fullscreen">Toggle full screen</button>
+        </div>
+      </details>
+    </div>
+    <div class="menu-right">
+      <span class="desktop-team">Team 5</span><time id="clock"></time>
+    </div>
+  </header>
+  <main class="desktop">
+    <article class="window" id="window" aria-label="OS Simulator app" tabindex="-1">
+      <header class="titlebar" id="titlebar">
+        <div class="window-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="window-title">OS Simulator</span>
+        <button class="full-screen" id="fullscreen" title="Toggle full screen" aria-label="Toggle full screen">⛶</button>
+      </header>
+      <nav class="toolbar" aria-label="Simulator modules">
+        <button data-module="schedule" aria-current="page">CPU Scheduling</button>
+        <button data-module="paging">Virtual Memory</button>
+        <button data-module="deadlock">Deadlock</button>
+      </nav>
+      <div class="workspace">
+        <section class="main-pane" aria-labelledby="module-title">
+          <header class="module-heading">
+            <div><p class="eyebrow" id="module-context">Staggered arrivals</p><h1 id="module-title">Round Robin</h1></div>
+            <button id="reset" class="secondary">Reset demo</button>
+          </header>
+          <form id="controls" class="controls">
+            <fieldset id="quantum-selector">
+              <legend>Time quantum</legend>
+              <div class="segments">
+                <label><input type="radio" name="quantum" value="2" checked><span>2 units</span></label>
+                <label><input type="radio" name="quantum" value="4"><span>4 units</span></label>
+              </div>
+            </fieldset>
+            <button class="primary" id="run" type="submit"><span aria-hidden="true">▶</span> Run simulator</button>
+          </form>
+          <section class="results" aria-labelledby="results-title">
+            <div class="results-header"><h2 id="results-title">CPU timeline</h2><span id="elapsed"></span></div>
+            <div id="comparison"></div>
+            <p id="status" role="status">Starting simulator…</p>
+            <div id="chart"></div>
+            <dl id="metrics"></dl>
+            <details id="output-details"><summary>Simulator output</summary><pre id="output"></pre></details>
+          </section>
+        </section>
+        <aside class="logic" aria-labelledby="logic-title">
+          <h2 id="logic-title">From config to output</h2>
+          <ol class="pipeline">
+            <li><strong>Read config</strong><code id="reader">readScheduling()</code></li>
+            <li><strong>Validate input</strong><span id="validation">Check quantum and process records</span></li>
+            <li><strong>Run simulation</strong><code id="engine">simulateScheduling()</code></li>
+            <li><strong>Show results</strong><code id="printer">printScheduling()</code></li>
+          </ol>
+          <figure class="config" tabindex="-1" id="config-card">
+            <figcaption id="filename">sched_staggered.txt</figcaption>
+            <pre id="config"></pre>
+          </figure>
+          <code id="command" class="command"></code>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <nav class="desktop-dock" aria-label="Desktop dock">
+    <button class="dock-item" data-desktop-action="focus" aria-label="Focus OS Simulator" aria-current="true">
+      <span class="dock-icon chip" aria-hidden="true"><i></i></span><span class="dock-label" aria-hidden="true">OS Simulator</span>
+    </button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="dock-item" data-desktop-action="config" aria-label="Focus workload config">
+      <span class="dock-icon file-icon" aria-hidden="true">≡</span><span class="dock-label" aria-hidden="true">Workload config</span>
+    </button>
+    <button class="dock-item" data-desktop-action="output" aria-label="Toggle CLI output">
+      <span class="dock-icon terminal-icon" aria-hidden="true">›_</span><span class="dock-label" aria-hidden="true">CLI output</span>
+    </button>
+  </nav>
+</body>
+</html>
+
+
+
+

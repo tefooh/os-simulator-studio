@@ -1,0 +1,44 @@
+./build/os_tests
+PASS S1 RR single job
+PASS S2 non-preemptive SJF
+PASS S3 smaller priority goes first
+PASS S4 empty process list
+PASS S5 RR boundary arrivals before requeue
+PASS S6 equal scores use arrival then ID
+PASS S7 MLFQ interruption preserves unused quantum
+PASS S8 MLFQ cycles at the lowest queue
+PASS S9 idle gaps and denominator
+PASS S10 invalid job fields
+PASS S11 invalid queue quanta
+PASS S12 time overflow rejected
+PASS S13 workload invariants across algorithms
+PASS S14 MLFQ arrival on Q1 expiry
+PASS V1 FIFO three faults (brief lists four)
+PASS V2 LRU four faults with different victims
+PASS V3 address 513 is page 2 offset 1
+PASS V4 valid two-level indexing and sparse walks
+PASS V5 wrong sum of index bits
+PASS V6 lowest free frame and partially full memory
+PASS V7 boundaries of a 16-bit address space
+PASS V8 invalid paging values
+PASS V9 single-page and full 64-bit configurations
+PASS V10 FIFO capacity anomaly and LRU comparison
+PASS D1 two-process cycle
+PASS D2 free-resource request creates no edge
+PASS D3 three-process cycle
+PASS D4 cycle, downstream waiter and unrelated process
+PASS D5 acyclic wait chain
+PASS D6 inconsistent allocations or requests
+PASS D7 two disjoint cycles and transitive waiter
+PASS D8 all 4096 four-vertex directed graphs
+32/32 algorithm checks passed.
+sh tests/cli_tests.sh ./build/os_sim
+PASS CLI inputs/sched_gaps.txt
+PASS CLI inputs/paging_demo.txt
+PASS CLI inputs/deadlock_tail.txt
+PASS CLI inputs/invalid/sched_empty.txt
+PASS CLI inputs/invalid/paging_bad_bits.txt
+PASS CLI inputs/invalid/deadlock_double_owner.txt
+PASS CLI inputs/invalid/paging_bad_token.txt
+PASS CLI inputs/absent.txt
+8/8 CLI checks passed.

@@ -1,0 +1,6 @@
+# This short trace makes the first FIFO/LRU victim difference visible at reference 4.
+address_bits 16
+page_size 256
+level_bits 4 4
+frames 2
+refs 0x100 513 257 768 512

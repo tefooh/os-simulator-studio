@@ -1,0 +1,8 @@
+# Initial idle time and internal idle gaps between three groups of arrivals.
+rr_quantum 2
+mlfq_quanta 2 4 8
+process P1 2 2 3
+process P2 3 3 1
+process P3 11 2 2
+process P4 12 1 1
+process P5 20 4 2

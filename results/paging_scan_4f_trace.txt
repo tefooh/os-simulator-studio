@@ -1,0 +1,37 @@
+
+FIFO | offset bits 8, page number bits 8
+Frames are numbered from 0. A dash marks an empty frame.
+The walk counts conceptual page-table levels only. The final data read is separate.
+  1. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels, created path from L1) | FAULT frame=0 victim=- frames=[1, -, -, -]
+  2. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels, created path from L2) | FAULT frame=1 victim=- frames=[1, 2, -, -]
+  3. address=768 page=3 offset=0 walk=L1[0] -> L2[3] (2 levels, created path from L2) | FAULT frame=2 victim=- frames=[1, 2, 3, -]
+  4. address=1024 page=4 offset=0 walk=L1[0] -> L2[4] (2 levels, created path from L2) | FAULT frame=3 victim=- frames=[1, 2, 3, 4]
+  5. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels) | HIT frame=0 victim=- frames=[1, 2, 3, 4]
+  6. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels) | HIT frame=1 victim=- frames=[1, 2, 3, 4]
+  7. address=1280 page=5 offset=0 walk=L1[0] -> L2[5] (2 levels, created path from L2) | FAULT frame=0 victim=1 frames=[5, 2, 3, 4]
+  8. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels) | FAULT frame=1 victim=2 frames=[5, 1, 3, 4]
+  9. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels) | FAULT frame=2 victim=3 frames=[5, 1, 2, 4]
+  10. address=768 page=3 offset=0 walk=L1[0] -> L2[3] (2 levels) | FAULT frame=3 victim=4 frames=[5, 1, 2, 3]
+  11. address=1024 page=4 offset=0 walk=L1[0] -> L2[4] (2 levels) | FAULT frame=0 victim=5 frames=[4, 1, 2, 3]
+  12. address=1280 page=5 offset=0 walk=L1[0] -> L2[5] (2 levels) | FAULT frame=1 victim=1 frames=[4, 5, 2, 3]
+
+LRU | offset bits 8, page number bits 8
+Frames are numbered from 0. A dash marks an empty frame.
+The walk counts conceptual page-table levels only. The final data read is separate.
+  1. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels, created path from L1) | FAULT frame=0 victim=- frames=[1, -, -, -]
+  2. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels, created path from L2) | FAULT frame=1 victim=- frames=[1, 2, -, -]
+  3. address=768 page=3 offset=0 walk=L1[0] -> L2[3] (2 levels, created path from L2) | FAULT frame=2 victim=- frames=[1, 2, 3, -]
+  4. address=1024 page=4 offset=0 walk=L1[0] -> L2[4] (2 levels, created path from L2) | FAULT frame=3 victim=- frames=[1, 2, 3, 4]
+  5. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels) | HIT frame=0 victim=- frames=[1, 2, 3, 4]
+  6. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels) | HIT frame=1 victim=- frames=[1, 2, 3, 4]
+  7. address=1280 page=5 offset=0 walk=L1[0] -> L2[5] (2 levels, created path from L2) | FAULT frame=2 victim=3 frames=[1, 2, 5, 4]
+  8. address=256 page=1 offset=0 walk=L1[0] -> L2[1] (2 levels) | HIT frame=0 victim=- frames=[1, 2, 5, 4]
+  9. address=512 page=2 offset=0 walk=L1[0] -> L2[2] (2 levels) | HIT frame=1 victim=- frames=[1, 2, 5, 4]
+  10. address=768 page=3 offset=0 walk=L1[0] -> L2[3] (2 levels) | FAULT frame=3 victim=4 frames=[1, 2, 5, 3]
+  11. address=1024 page=4 offset=0 walk=L1[0] -> L2[4] (2 levels) | FAULT frame=2 victim=5 frames=[1, 2, 4, 3]
+  12. address=1280 page=5 offset=0 walk=L1[0] -> L2[5] (2 levels) | FAULT frame=0 victim=1 frames=[5, 2, 4, 3]
+
+Paging comparison
+Policy	Refs	Hits	Faults	Fault %	Occupied	Empty	Frame use %
+FIFO	12	2	10	83.33	4		0	100.00
+LRU	12	4	8	66.67	4		0	100.00

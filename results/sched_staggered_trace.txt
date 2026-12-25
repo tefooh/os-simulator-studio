@@ -1,0 +1,129 @@
+
+RR (quantum 2)
+Timeline
+  [0,2) P1
+  [2,4) P2
+  [4,5) P3
+  [5,7) P1
+  [7,9) P4
+  [9,10) P2
+  [10,12) P5
+  [12,14) P1
+  [14,16) P5
+  [16,18) P1
+  [18,19) P5
+  [19,21) P1
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	21	11	21	0
+P2	1	3	3		2	10	6	9	1
+P3	2	1	1		4	5	2	3	2
+P4	4	2	2		7	9	3	5	3
+P5	6	5	1		10	19	8	13	4
+
+SJF
+Timeline
+  [0,10) P1
+  [10,11) P3
+  [11,13) P4
+  [13,16) P2
+  [16,21) P5
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	10	0	10	0
+P2	1	3	3		13	16	12	15	12
+P3	2	1	1		10	11	8	9	8
+P4	4	2	2		11	13	7	9	7
+P5	6	5	1		16	21	10	15	10
+
+Priority
+Timeline
+  [0,10) P1
+  [10,11) P3
+  [11,16) P5
+  [16,18) P4
+  [18,21) P2
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	10	0	10	0
+P2	1	3	3		18	21	17	20	17
+P3	2	1	1		10	11	8	9	8
+P4	4	2	2		16	18	12	14	12
+P5	6	5	1		11	16	5	10	5
+
+MLFQ (Q0/Q1/Q2 quanta 2/4/8)
+Timeline
+  [0,2) P1 (Q0)
+  [2,4) P2 (Q0)
+  [4,5) P3 (Q0)
+  [5,7) P4 (Q0)
+  [7,9) P5 (Q0)
+  [9,13) P1 (Q1)
+  [13,14) P2 (Q1)
+  [14,17) P5 (Q1)
+  [17,21) P1 (Q2)
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	21	11	21	0
+P2	1	3	3		2	14	10	13	1
+P3	2	1	1		4	5	2	3	2
+P4	4	2	2		5	7	1	3	1
+P5	6	5	1		7	17	6	11	1
+
+Scheduling comparison (simulation interval [0, elapsed))
+Algorithm	Avg WT	Avg TAT	Avg RT	Busy	Elapsed	CPU %	Throughput (jobs/unit)
+RR		6.00	10.20	2.00	21	21	100.00	0.2381
+SJF		7.40	11.60	7.40	21	21	100.00	0.2381
+Priority		8.40	12.60	8.40	21	21	100.00	0.2381
+MLFQ		6.00	10.20	1.00	21	21	100.00	0.2381
+
+RR (quantum 1)
+Timeline
+  [0,1) P1
+  [1,2) P2
+  [2,3) P1
+  [3,4) P3
+  [4,5) P2
+  [5,6) P1
+  [6,7) P4
+  [7,8) P2
+  [8,9) P5
+  [9,10) P1
+  [10,11) P4
+  [11,12) P5
+  [12,13) P1
+  [13,14) P5
+  [14,15) P1
+  [15,16) P5
+  [16,17) P1
+  [17,18) P5
+  [18,19) P1
+  [19,20) P1
+  [20,21) P1
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	21	11	21	0
+P2	1	3	3		1	8	4	7	0
+P3	2	1	1		3	4	1	2	1
+P4	4	2	2		6	11	5	7	2
+P5	6	5	1		8	18	7	12	2
+
+Scheduling comparison (simulation interval [0, elapsed))
+Algorithm	Avg WT	Avg TAT	Avg RT	Busy	Elapsed	CPU %	Throughput (jobs/unit)
+RR		5.60	9.80	1.00	21	21	100.00	0.2381
+
+RR (quantum 4)
+Timeline
+  [0,4) P1
+  [4,7) P2
+  [7,8) P3
+  [8,10) P4
+  [10,14) P1
+  [14,18) P5
+  [18,20) P1
+  [20,21) P5
+Process	Arrival	Burst	Priority	Start	CT	WT	TAT	RT
+P1	0	10	2		0	20	10	20	0
+P2	1	3	3		4	7	3	6	3
+P3	2	1	1		7	8	5	6	5
+P4	4	2	2		8	10	4	6	4
+P5	6	5	1		14	21	10	15	8
+
+Scheduling comparison (simulation interval [0, elapsed))
+Algorithm	Avg WT	Avg TAT	Avg RT	Busy	Elapsed	CPU %	Throughput (jobs/unit)
+RR		6.40	10.60	4.00	21	21	100.00	0.2381

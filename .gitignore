@@ -1,0 +1,16 @@
+/build/
+/cmake-build-*/
+/dashboard/build/
+/webos-shell/public/vm/
+node_modules/
+dist/
+.env
+.env.*
+*.local
+*.exe
+*.pdb
+*.obj
+*.log
+.DS_Store
+Thumbs.db
+.playwright-cli/

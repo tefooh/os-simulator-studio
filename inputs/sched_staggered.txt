@@ -1,0 +1,8 @@
+# A long job starts before a stream of shorter jobs.
+rr_quantum 2
+mlfq_quanta 2 4 8
+process P1 0 10 2
+process P2 1 3 3
+process P3 2 1 1
+process P4 4 2 2
+process P5 6 5 1

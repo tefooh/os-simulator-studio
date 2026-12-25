@@ -1,0 +1,9 @@
+# Simultaneous arrivals, with the longest burst arriving alongside short ones.
+rr_quantum 2
+mlfq_quanta 2 4 8
+# ID  arrival  burst  priority (lower goes first)
+process P1 0 9 2
+process P2 0 2 3
+process P3 0 6 1
+process P4 0 1 4
+process P5 0 4 2

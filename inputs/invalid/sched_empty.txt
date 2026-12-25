@@ -1,0 +1,2 @@
+rr_quantum 2
+mlfq_quanta 2 4 8

@@ -1,0 +1,7 @@
+# Page pattern: 1, 2, 3, 1, 2, 4, 1, 2, 5, 1, 2, 3.
+address_bits 16
+page_size 256
+level_bits 4 4
+frames 3
+refs 0x101 512 768 258 513 1024
+refs 256 514 1280 259 512 771

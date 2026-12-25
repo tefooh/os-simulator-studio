@@ -1,0 +1,6 @@
+# The classic capacity-anomaly reference pattern, expressed as byte addresses.
+address_bits 16
+page_size 256
+level_bits 4 4
+frames 3
+refs 256 512 768 1024 256 512 1280 256 512 768 1024 1280

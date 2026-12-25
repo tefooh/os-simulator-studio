@@ -1,0 +1,79 @@
+=== free ===
+Allocations (resource / owner)
+  R1 / P1
+  R2 / free
+
+Outstanding requests (process / resource)
+  P1 / R2
+
+Wait-for graph (requester -> holder)
+  (none)
+
+No deadlock detected.
+Cycle members: (none)
+Blocked behind a cycle: (none)
+Can finish under this snapshot: P1
+
+=== pair ===
+Allocations (resource / owner)
+  R1 / P1
+  R2 / P2
+
+Outstanding requests (process / resource)
+  P1 / R2
+  P2 / R1
+
+Wait-for graph (requester -> holder)
+  P1 -> P2
+  P2 -> P1
+
+Deadlock detected.
+Cycle members: P1, P2
+Blocked behind a cycle: (none)
+Can finish under this snapshot: (none)
+Cycle witness: P1 -> P2 -> P1
+
+=== long ===
+Allocations (resource / owner)
+  R1 / P1
+  R2 / P2
+  R3 / P3
+
+Outstanding requests (process / resource)
+  P1 / R2
+  P2 / R3
+  P3 / R1
+
+Wait-for graph (requester -> holder)
+  P1 -> P2
+  P2 -> P3
+  P3 -> P1
+
+Deadlock detected.
+Cycle members: P1, P2, P3
+Blocked behind a cycle: (none)
+Can finish under this snapshot: (none)
+Cycle witness: P1 -> P2 -> P3 -> P1
+
+=== tail ===
+Allocations (resource / owner)
+  R1 / P1
+  R2 / P2
+  R3 / P3
+
+Outstanding requests (process / resource)
+  P1 / R2
+  P2 / R1
+  P3 / R1
+
+Wait-for graph (requester -> holder)
+  P1 -> P2
+  P2 -> P1
+  P3 -> P1
+
+Deadlock detected.
+Cycle members: P1, P2
+Blocked behind a cycle: P3
+Can finish under this snapshot: P4
+Cycle witness: P1 -> P2 -> P1
+

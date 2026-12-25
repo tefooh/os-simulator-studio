@@ -1,0 +1,9 @@
+process P1
+process P2
+process P3
+resource R1 P1
+resource R2 P2
+resource R3 P3
+request P1 R2
+request P2 R3
+request P3 R1

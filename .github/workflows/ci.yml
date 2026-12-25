@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: runner.os == 'Linux'
+        with:
+          node-version: 24
+      - name: Test dashboard process integration
+        if: runner.os == 'Linux'
+        run: node --test tests/dashboard.test.mjs
+      - name: Regenerate experiment data
+        if: runner.os == 'Linux'
+        run: |
+          ./build/os_experiments inputs build/experiment-results
+          diff -u results/scheduling.csv build/experiment-results/scheduling.csv
+          diff -u results/paging.csv build/experiment-results/paging.csv
+          diff -u results/deadlock_cases.txt build/experiment-results/deadlock_cases.txt
+
+  desktop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webos-shell
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: webos-shell/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

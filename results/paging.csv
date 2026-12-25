@@ -1,0 +1,11 @@
+sequence,frames,levels,policy,refs,hits,faults,fault_pct,occupied,empty,frame_use_pct
+locality,3,2,FIFO,12,4,8,66.6667,3,0,100.0000
+locality,3,2,LRU,12,6,6,50.0000,3,0,100.0000
+locality,4,2,FIFO,12,4,8,66.6667,4,0,100.0000
+locality,4,2,LRU,12,6,6,50.0000,4,0,100.0000
+locality,3,1,FIFO,12,4,8,66.6667,3,0,100.0000
+locality,3,1,LRU,12,6,6,50.0000,3,0,100.0000
+scan,3,2,FIFO,12,3,9,75.0000,3,0,100.0000
+scan,3,2,LRU,12,2,10,83.3333,3,0,100.0000
+scan,4,2,FIFO,12,2,10,83.3333,4,0,100.0000
+scan,4,2,LRU,12,4,8,66.6667,4,0,100.0000
